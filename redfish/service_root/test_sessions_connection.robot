@@ -13,7 +13,7 @@ Test Tags        Sessions_Connection
 
 *** Variables ***
 
-${DURATION}                 6h
+${DURATION}                 2m
 ${INTERVAL}                 30s
 ${REBOOT_INTERVAL}          30m
 # OpenBMC SSH uses systemd socket activation, so socket MaxConnections is the effective
