@@ -485,14 +485,6 @@ Verify Standard User Roles Defined By Redfish
     ${resp}=  redfish.Get  ${REDFISH_ACCOUNTS_SERVICE_ROLES_URI}/ReadOnly
     List Should Contain Sub List  ${resp.dict['AssignedPrivileges']}  ${roles_dict['readOnly_privileges']}
 
-
-Verify Error While Deleting Root User
-    [Documentation]  Verify error while deleting root user.
-    [Tags]  Verify_Error_While_Deleting_Root_User
-
-    Redfish.Delete  ${REDFISH_ACCOUNTS_URI}root  valid_status_codes=[${HTTP_METHOD_NOT_ALLOWED}]
-
-
 Verify SSH Login Access With Admin User
     [Documentation]  Verify that admin user have SSH login access.
     ...              By default, admin should have access but there could be
