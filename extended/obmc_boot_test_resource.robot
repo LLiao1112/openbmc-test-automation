@@ -59,9 +59,9 @@ ${ffdc_dir_path_style}        ${EMPTY}
 ${ffdc_check}                 ${EMPTY}
 ${ffdc_only}                  ${0}
 ${ffdc_function_list}         ${EMPTY}
-${state_change_timeout}       3 mins
-${power_on_timeout}           14 mins
-${power_off_timeout}          2 mins
+${state_change_timeout}       2 mins
+${power_on_timeout}           2 mins
+${power_off_timeout}          1 mins
 # If the number of boot failures, exceeds boot_fail_threshold, this program
 # returns non-zero.
 ${boot_fail_threshold}        ${0}
