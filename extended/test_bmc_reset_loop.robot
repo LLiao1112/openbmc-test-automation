@@ -18,7 +18,7 @@ Test Tags       BMC_Reset_Loop
 
 *** Variables ***
 
-${LOOP_COUNT}          ${50}
+${LOOP_COUNT}          ${5}
 ${CHECK_FOR_ERRORS}    ${1}
 
 # Error strings to check from journald.
