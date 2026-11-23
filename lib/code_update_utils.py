@@ -459,20 +459,19 @@ def upload_multipart_image_to_bmc(uri, image_file_path, target, timeout=240):
     session_key = redfish_lib.get_session_key()
 
     url = "https://{}:{}{}".format(openbmc_host, https_port, uri)
-    update_params = json.dumps({"Targets": [target]})
     file_name = os.path.basename(image_file_path)
 
     with open(image_file_path, "rb") as f:
         image_data = f.read()
 
     files = [
-        ("UpdateParameters", (None, update_params, "application/json")),
         ("UpdateFile", (file_name, image_data, "application/octet-stream")),
     ]
 
     headers = {
         "X-Auth-Token": session_key,
         "Accept": "application/json",
+        "Expect": "100-continue",
     }
 
     response = requests.post(

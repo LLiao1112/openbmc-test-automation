@@ -893,10 +893,6 @@ Redfish Firmware Update Multipart
     # image_path   Path to the firmware image file to upload.
     # target       Target for which firmware to be updated(e.g. bmc,host)
 
-    ${version_match}=  Compare Current Version And Image Version  ${image_path}  ${target}
-    IF  not ${FORCE_UPDATE} and ${version_match}
-        Pass Execution    The existing ${target} firmware is already active and FORCE UPDATE is ${FORCE_UPDATE}.
-    END
     Print Timen  Uploading ${image_path} via update-multipart (target: ${target})...
 
     # Upload and get task ID directly from the 202 response.
