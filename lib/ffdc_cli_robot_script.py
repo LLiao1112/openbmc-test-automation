@@ -230,12 +230,15 @@ def run_ffdc_collector(dict_of_parm):
             )
 
             if os_host and os_username and os_password:
-                os_type = get_os_type(os_host, os_username, os_password)
+                os_type = get_os_type(os_host, os_username, os_password, port_ssh)
                 if os_type:
                     os_ffdc = ffdc_collector(
                         os_host,
                         os_username,
                         os_password,
+                        port_ssh,
+                        port_https,
+                        port_ipmi,
                         config,
                         location,
                         os_type,
@@ -247,7 +250,7 @@ def run_ffdc_collector(dict_of_parm):
                     os_ffdc.collect_ffdc()
 
 
-def get_os_type(os_host, os_username, os_password):
+def get_os_type(os_host, os_username, os_password, port_ssh):
     os_type = None
 
     # If HOST_OS is pingable
@@ -255,7 +258,7 @@ def get_os_type(os_host, os_username, os_password):
         r"""
         Open a ssh connection to targeted system.
         """
-        ssh_remoteclient = SSHRemoteclient(os_host, os_username, os_password)
+        ssh_remoteclient = SSHRemoteclient(os_host, os_username, os_password, port_ssh)
 
         if ssh_remoteclient.ssh_remoteclient_login():
             # Find OS_TYPE

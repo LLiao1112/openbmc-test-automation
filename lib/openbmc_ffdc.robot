@@ -35,7 +35,7 @@ Resource           dump_utils.robot
 Library            openbmc_ffdc.py
 # TODO:
 # telnetlib is remove in Python3.13 version.
-#Library            ffdc_cli_robot_script.py
+Library            ffdc_cli_robot_script.py
 
 *** Keywords ***
 
@@ -65,7 +65,9 @@ Launch FFDC
     ...              FFDC_DEFAULT:1  use legacy ffdc collector
     ...              FFDC_DEFAULT:0  use new ffdc collector.
 
-    IF  ${FFDC_DEFAULT} == ${1}  FFDC    # Keyword from openbmc_ffdc.py
-
+    IF  ${FFDC_DEFAULT} == ${1}
+        FFDC    # Keyword from openbmc_ffdc.py
     # TODO:  Python 3.13 compatibility changes needed
-    # ...    ELSE  ffdc_robot_script_cli               # Keyword from ffdc_cli_robot_script.py
+    ELSE
+        ffdc_robot_script_cli               # Keyword from ffdc_cli_robot_script.py
+    END
